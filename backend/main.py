@@ -4,8 +4,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from google import genai
-from fastapi import UploadFile, File
+from fastapi import UploadFile, File, Form
 from ingest import build_chunks
+from embeddings import embed_texts
+from db import save_document, save_chunks, delete_document
 
 load_dotenv()
 
@@ -54,7 +56,11 @@ def chat(req: ChatRequest):
         raise HTTPException(status_code=500, detail=f"LLM error: {e}")
     
 @app.post("/upload")
-async def upload(file: UploadFile = File(...)):
+async def upload(
+    file: UploadFile = File(...),
+    client_name: str = Form(...),
+    doc_type: str = Form("other"),
+):
     data = await file.read()
     if not data:
         raise HTTPException(status_code=400, detail="File is empty")
@@ -72,8 +78,19 @@ async def upload(file: UploadFile = File(...)):
             detail="No text found. The file may be a scanned image.",
         )
 
+    document_id = None
+    try:
+        vectors = embed_texts([c["content"] for c in chunks])
+        document_id = save_document(client_name, file.filename, doc_type)
+        save_chunks(document_id, client_name, chunks, vectors)
+    except Exception as e:
+        if document_id:
+            delete_document(document_id)  # avoid half-saved documents
+        raise HTTPException(status_code=500, detail=f"Could not index file: {e}")
+
     return {
+        "document_id": document_id,
         "filename": file.filename,
+        "client_name": client_name,
         "total_chunks": len(chunks),
-        "preview": chunks[:3],
     }
