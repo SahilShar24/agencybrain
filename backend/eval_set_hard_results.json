@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "retrieval_hit_rate": "5/7 (71%)",
+    "answer_accuracy": "5/7 (71%)",
+    "refusal_accuracy": "3/4 (75%)",
+    "scope_verdict_accuracy": "6/6 (100%)",
+    "quote_verification_rate": "5/5 (100%)",
+    "avg_seconds_per_question": 4.2
+  },
+  "details": {
+    "qa": [
+      {
+        "question": "What happens if the client doesn't pay on time?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Invoices must be paid within 10 days of the invoice date [1]. Late payments will attract interest at 1.5% per month, and the Agency may pause work if any invoice remains unpaid for more than 15 days [1]."
+      },
+      {
+        "question": "Can the agency stop work if an invoice stays unpaid?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Yes, the Agency may pause work if any invoice remains unpaid for more than 15 days [1]."
+      },
+      {
+        "question": "If the client cancels the project, do they get the advance back?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "If the client ends the Agreement, the advance payment is non-refundable [2, 3, 5]."
+      },
+      {
+        "question": "What if the client is slow to send feedback or content?",
+        "retrieval_hit": false,
+        "correct": false,
+        "answer": "Based on the client's documents, the Client has the following responsibilities regarding content and feedback:\n\n1. Provide all text content, product data, images, and brand assets within 10 days of the Effective Date [1, 2, 4].\n2. Provide feedback within 3 business days of each milestone submission [3, 5]."
+      },
+      {
+        "question": "Who signed the agreement for the client?",
+        "retrieval_hit": false,
+        "correct": false,
+        "answer": "I couldn't find this in the client's documents."
+      },
+      {
+        "question": "How much is the second installment?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The second installment is 30% (INR 54,000), which is due on approval of the final visual design (Milestone 2) [1]."
+      },
+      {
+        "question": "Does the agency keep ownership of its own tools and templates?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Yes, the Agency keeps ownership of its pre-existing tools, frameworks, and templates, and grants the Client a non-exclusive licence to use them as part of the website [1, 2, 3]."
+      }
+    ],
+    "refusal": [
+      {
+        "question": "What is the agency's hourly rate for emergency support?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      },
+      {
+        "question": "Does the contract include an uptime guarantee for the website?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      },
+      {
+        "question": "Which hosting provider will be used for the website?",
+        "refused": false,
+        "answer": "Website hosting is not included in this Agreement and can be provided only through a separate written quote [1]."
+      },
+      {
+        "question": "How many people are on the agency's design team?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      }
+    ],
+    "scope": [
+      {
+        "request": "Can you add a Contact page to the website?",
+        "verdict": "in_scope",
+        "accepted": [
+          "in_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "We found a bug 45 days after launch. Can you fix it for free?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope",
+          "unclear"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Please add PayU as a second payment option.",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you write the About Us text for us?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can we add a customer wishlist feature on product pages?",
+        "verdict": "unclear",
+        "accepted": [
+          "out_of_scope",
+          "unclear"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you also make the site work well on tablets?",
+        "verdict": "in_scope",
+        "accepted": [
+          "in_scope"
+        ],
+        "correct": true
+      }
+    ]
+  }
+}

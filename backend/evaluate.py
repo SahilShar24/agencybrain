@@ -1,5 +1,6 @@
 import json
 import time
+import sys
 from rag import answer_question
 from search import hybrid_search
 from scope import check_scope
@@ -33,7 +34,9 @@ def pct(n, total):
 
 
 def main():
-    with open("eval_set.json", encoding="utf-8") as f:
+    path = sys.argv[1] if len(sys.argv) > 1 else "eval_set.json"
+    print(f"Running test set: {path}")
+    with open(path, encoding="utf-8") as f:
         data = json.load(f)
 
     results = {"qa": [], "refusal": [], "scope": []}
@@ -88,9 +91,11 @@ def main():
     for key, value in summary.items():
         print(f"{key:<26} {value}")
 
-    with open("eval_results.json", "w", encoding="utf-8") as f:
+    out_path = path.replace(".json", "_results.json")
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"summary": summary, "details": results}, f, indent=2)
-    print("\nSaved details to eval_results.json")
+        
+    print(f"\nSaved details to {out_path}")
 
 
 if __name__ == "__main__":

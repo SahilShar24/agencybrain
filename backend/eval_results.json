@@ -1,4 +1,4 @@
-{
+{  
   "summary": {
     "retrieval_hit_rate": "20/20 (100%)",
     "answer_accuracy": "20/20 (100%)",
@@ -283,5 +283,5 @@
         "correct": true
       }
     ]
-  }
+ } 
 }

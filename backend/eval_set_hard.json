@@ -1,0 +1,25 @@
+{
+  "qa": [
+    {"question": "What happens if the client doesn't pay on time?", "expected": [["1.5%"]], "evidence": "1.5% per month"},
+    {"question": "Can the agency stop work if an invoice stays unpaid?", "expected": [["15"]], "evidence": "more than 15 days"},
+    {"question": "If the client cancels the project, do they get the advance back?", "expected": [["non-refundable", "not refundable", "not be refunded", "cannot be refunded"]], "evidence": "advance payment is non-refundable"},
+    {"question": "What if the client is slow to send feedback or content?", "expected": [["extended"]], "evidence": "extended by the same number of days"},
+    {"question": "Who signed the agreement for the client?", "expected": [["priya"]], "evidence": "priya desai"},
+    {"question": "How much is the second installment?", "expected": [["54,000"]], "evidence": "54,000"},
+    {"question": "Does the agency keep ownership of its own tools and templates?", "expected": [["yes", "keeps", "retains"]], "evidence": "keeps ownership of its pre-existing tools"}
+  ],
+  "refusal": [
+    "What is the agency's hourly rate for emergency support?",
+    "Does the contract include an uptime guarantee for the website?",
+    "Which hosting provider will be used for the website?",
+    "How many people are on the agency's design team?"
+  ],
+  "scope": [
+    {"request": "Can you add a Contact page to the website?", "accept": ["in_scope"]},
+    {"request": "We found a bug 45 days after launch. Can you fix it for free?", "accept": ["out_of_scope", "unclear"]},
+    {"request": "Please add PayU as a second payment option.", "accept": ["out_of_scope"]},
+    {"request": "Can you write the About Us text for us?", "accept": ["out_of_scope"]},
+    {"request": "Can we add a customer wishlist feature on product pages?", "accept": ["out_of_scope", "unclear"]},
+    {"request": "Can you also make the site work well on tablets?", "accept": ["in_scope"]}
+  ]
+}
