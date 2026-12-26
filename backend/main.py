@@ -8,6 +8,7 @@ from fastapi import UploadFile, File, Form
 from ingest import build_chunks
 from embeddings import embed_texts
 from db import save_document, save_chunks, delete_document
+from rag import answer_question
 
 load_dotenv()
 
@@ -94,3 +95,17 @@ async def upload(
         "client_name": client_name,
         "total_chunks": len(chunks),
     }
+
+class AskRequest(BaseModel):
+    question: str
+    client_name: str
+
+
+@app.post("/ask")
+def ask(req: AskRequest):
+    if not req.question.strip():
+        raise HTTPException(status_code=400, detail="Question cannot be empty")
+    try:
+        return answer_question(req.question, req.client_name)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Search error: {e}")
