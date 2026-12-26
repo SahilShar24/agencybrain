@@ -7,7 +7,7 @@ from google import genai
 from fastapi import UploadFile, File, Form
 from ingest import build_chunks
 from embeddings import embed_texts
-from db import save_document, save_chunks, delete_document
+from db import save_document, save_chunks, delete_document, supabase
 from rag import answer_question
 
 load_dotenv()
@@ -16,7 +16,7 @@ app = FastAPI(title="AgencyBrain API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -109,3 +109,8 @@ def ask(req: AskRequest):
         return answer_question(req.question, req.client_name)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Search error: {e}")
+
+@app.get("/clients")
+def list_clients():
+    rows = supabase.table("documents").select("client_name").execute().data
+    return {"clients": sorted({r["client_name"] for r in rows})}
