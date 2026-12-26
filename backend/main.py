@@ -9,6 +9,7 @@ from ingest import build_chunks
 from embeddings import embed_texts
 from db import save_document, save_chunks, delete_document, supabase
 from rag import answer_question
+from scope import check_scope
 
 load_dotenv()
 
@@ -114,3 +115,17 @@ def ask(req: AskRequest):
 def list_clients():
     rows = supabase.table("documents").select("client_name").execute().data
     return {"clients": sorted({r["client_name"] for r in rows})}
+
+class ScopeRequest(BaseModel):
+    request_text: str
+    client_name: str
+
+
+@app.post("/scope-check")
+def scope_check(req: ScopeRequest):
+    if not req.request_text.strip():
+        raise HTTPException(status_code=400, detail="Request text cannot be empty")
+    try:
+        return check_scope(req.request_text, req.client_name)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Scope check error: {e}")

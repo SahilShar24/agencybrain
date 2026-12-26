@@ -3,11 +3,13 @@ import { useEffect, useState } from "react";
 import UploadPanel from "@/components/UploadPanel";
 import Chat from "@/components/Chat";
 import { getClients } from "@/lib/api";
+import ScopeCheck from "@/components/ScopeCheck";
 
 export default function Home() {
   const [clients, setClients] = useState([]);
   const [selected, setSelected] = useState("");
   const [error, setError] = useState("");
+  const [tab, setTab] = useState("chat");
 
   async function loadClients(selectName) {
     try {
@@ -60,7 +62,29 @@ export default function Home() {
           </div>
 
           <div className="md:col-span-2">
-            <Chat clientName={selected} />
+            <div className="mb-3 flex gap-2">
+              {[
+                ["chat", "Ask questions"],
+                ["scope", "Scope check"],
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  onClick={() => setTab(key)}
+                  className={`rounded-lg px-4 py-2 text-sm font-medium ${
+                    tab === key
+                      ? "bg-blue-600 text-white"
+                      : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-100"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {tab === "chat" ? (
+              <Chat clientName={selected} />
+            ) : (
+              <ScopeCheck clientName={selected} />
+            )}
           </div>
         </div>
       </div>
