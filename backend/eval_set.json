@@ -1,0 +1,48 @@
+{
+  "qa": [
+    {"question": "How many revision rounds are included for the visual design stage?", "expected": [["two", "2"]], "evidence": "two (2) rounds of revisions"},
+    {"question": "How many revision rounds are included for the development stage?", "expected": [["one", "1"]], "evidence": "one (1) round of revisions"},
+    {"question": "What is the total project fee?", "expected": [["1,80,000"]], "evidence": "1,80,000"},
+    {"question": "How much GST applies to the fee?", "expected": [["18%"]], "evidence": "gst at 18%"},
+    {"question": "How much is the advance payment?", "expected": [["72,000"]], "evidence": "72,000"},
+    {"question": "How long will the project take?", "expected": [["8 weeks", "eight weeks"]], "evidence": "8 weeks"},
+    {"question": "Which payment gateway is included?", "expected": [["razorpay"]], "evidence": "razorpay"},
+    {"question": "What is the maximum number of website pages?", "expected": [["8", "eight"]], "evidence": "maximum of 8 pages"},
+    {"question": "How many products can be set up in the catalogue?", "expected": [["50"]], "evidence": "up to 50 products"},
+    {"question": "How long is the post-launch bug fix warranty?", "expected": [["30"]], "evidence": "30 days"},
+    {"question": "What is the hourly rate for extra revision rounds?", "expected": [["2,500"]], "evidence": "2,500 per hour"},
+    {"question": "What interest applies to late payments?", "expected": [["1.5%"]], "evidence": "1.5% per month"},
+    {"question": "How much notice is needed to terminate the agreement?", "expected": [["14"]], "evidence": "14 days' written notice"},
+    {"question": "Within how many days must invoices be paid?", "expected": [["10"]], "evidence": "within 10 days"},
+    {"question": "Who owns the website design and code after full payment?", "expected": [["client"]], "evidence": "transfers ownership"},
+    {"question": "Which courts handle disputes?", "expected": [["ahmedabad"]], "evidence": "courts in ahmedabad"},
+    {"question": "How long is the training session for the client's team?", "expected": [["90"]], "evidence": "90 minutes"},
+    {"question": "What is the name of the agency?", "expected": [["brightpixel"]], "evidence": "brightpixel digital agency"},
+    {"question": "How long does the confidentiality obligation last after the agreement ends?", "expected": [["2 years", "two years", "2"]], "evidence": "2 years"},
+    {"question": "How quickly does the agency respond to a change request?", "expected": [["3"]], "evidence": "3 business days"}
+  ],
+  "refusal": [
+    "Who won the cricket world cup?",
+    "What is the client's GST registration number?",
+    "Who is the project manager assigned to this project?",
+    "What is the agency's refund policy for hosting?",
+    "What is the agency's office phone number?"
+  ],
+  "scope": [
+    {"request": "Can you set up Google Analytics 4 on the live site?", "accept": ["in_scope"]},
+    {"request": "Please integrate Razorpay so customers can pay online.", "accept": ["in_scope"]},
+    {"request": "Will the website work properly on mobile phones?", "accept": ["in_scope"]},
+    {"request": "We would like a training session for our team on managing the site.", "accept": ["in_scope"]},
+    {"request": "Can you set up page titles and meta descriptions?", "accept": ["in_scope"]},
+    {"request": "Can you add a Hindi version of the website?", "accept": ["out_of_scope"]},
+    {"request": "Can you run our Instagram ads?", "accept": ["out_of_scope"]},
+    {"request": "We also want an Android and iOS app.", "accept": ["out_of_scope"]},
+    {"request": "Can you design us a new logo?", "accept": ["out_of_scope"]},
+    {"request": "Please buy the domain and set up hosting for us.", "accept": ["out_of_scope"]},
+    {"request": "Can we have a third round of design revisions?", "accept": ["out_of_scope", "unclear"]},
+    {"request": "Can you add 4 more service pages to the website?", "accept": ["out_of_scope", "unclear"]},
+    {"request": "We have 80 products to upload to the catalogue.", "accept": ["out_of_scope"]},
+    {"request": "Can you add a blog section to the site?", "accept": ["out_of_scope", "unclear"]},
+    {"request": "Can you finish the whole project in 6 weeks?", "accept": ["unclear", "out_of_scope"]}
+  ]
+}
