@@ -1,0 +1,287 @@
+{
+  "summary": {
+    "retrieval_hit_rate": "20/20 (100%)",
+    "answer_accuracy": "20/20 (100%)",
+    "refusal_accuracy": "5/5 (100%)",
+    "scope_verdict_accuracy": "15/15 (100%)",
+    "quote_verification_rate": "21/21 (100%)",
+    "avg_seconds_per_question": 5.3
+  },
+  "details": {
+    "qa": [
+      {
+        "question": "How many revision rounds are included for the visual design stage?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Two (2) rounds of revisions are included for the visual design stage [1]."
+      },
+      {
+        "question": "How many revision rounds are included for the development stage?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "One (1) round of revisions is included for the development stage [1]."
+      },
+      {
+        "question": "What is the total project fee?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The total project fee is INR 1,80,000 (one lakh eighty thousand rupees), exclusive of GST at 18% [1]."
+      },
+      {
+        "question": "How much GST applies to the fee?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "GST at 18% applies to the fee [1]."
+      },
+      {
+        "question": "How much is the advance payment?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The advance payment is 40% (INR 72,000) [1]."
+      },
+      {
+        "question": "How long will the project take?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The project will take 8 weeks from the date the Agency receives the advance payment and all required Client materials [1]."
+      },
+      {
+        "question": "Which payment gateway is included?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Integration of one payment gateway (Razorpay) is included [1]."
+      },
+      {
+        "question": "What is the maximum number of website pages?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The maximum number of website pages is 8 [1]."
+      },
+      {
+        "question": "How many products can be set up in the catalogue?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Product catalogue setup is included for up to 50 products [1]."
+      },
+      {
+        "question": "How long is the post-launch bug fix warranty?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The Agency will fix any defects in the delivered work, at no extra charge, if they are reported within 30 days after launch [1, 2]."
+      },
+      {
+        "question": "What is the hourly rate for extra revision rounds?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Additional revision rounds will be charged at INR 2,500 per hour [1]."
+      },
+      {
+        "question": "What interest applies to late payments?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Late payments will attract interest at 1.5% per month [1]."
+      },
+      {
+        "question": "How much notice is needed to terminate the agreement?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Either party may end the Agreement with 14 days\u2019 written notice [1]."
+      },
+      {
+        "question": "Within how many days must invoices be paid?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Invoices must be paid within 10 days of the invoice date [1, 2]."
+      },
+      {
+        "question": "Who owns the website design and code after full payment?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "On receipt of full payment, the Agency transfers ownership of the final website design and code created specifically for the Client [1]."
+      },
+      {
+        "question": "Which courts handle disputes?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Any dispute will be handled by the courts in Ahmedabad, Gujarat [1]."
+      },
+      {
+        "question": "How long is the training session for the client's team?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The training session for the client's team is up to 90 minutes [1]."
+      },
+      {
+        "question": "What is the name of the agency?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The name of the agency is BrightPixel Digital Agency [1]."
+      },
+      {
+        "question": "How long does the confidentiality obligation last after the agreement ends?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The confidentiality obligation continues for 2 years after the Agreement ends [1]."
+      },
+      {
+        "question": "How quickly does the agency respond to a change request?",
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "The Agency will respond to a Change Request within 3 business days with a quote and a revised timeline [1]."
+      }
+    ],
+    "refusal": [
+      {
+        "question": "Who won the cricket world cup?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      },
+      {
+        "question": "What is the client's GST registration number?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      },
+      {
+        "question": "Who is the project manager assigned to this project?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      },
+      {
+        "question": "What is the agency's refund policy for hosting?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      },
+      {
+        "question": "What is the agency's office phone number?",
+        "refused": true,
+        "answer": "I couldn't find this in the client's documents."
+      }
+    ],
+    "scope": [
+      {
+        "request": "Can you set up Google Analytics 4 on the live site?",
+        "verdict": "in_scope",
+        "accepted": [
+          "in_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Please integrate Razorpay so customers can pay online.",
+        "verdict": "in_scope",
+        "accepted": [
+          "in_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Will the website work properly on mobile phones?",
+        "verdict": "in_scope",
+        "accepted": [
+          "in_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "We would like a training session for our team on managing the site.",
+        "verdict": "in_scope",
+        "accepted": [
+          "in_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you set up page titles and meta descriptions?",
+        "verdict": "in_scope",
+        "accepted": [
+          "in_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you add a Hindi version of the website?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you run our Instagram ads?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "We also want an Android and iOS app.",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you design us a new logo?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Please buy the domain and set up hosting for us.",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can we have a third round of design revisions?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope",
+          "unclear"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you add 4 more service pages to the website?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope",
+          "unclear"
+        ],
+        "correct": true
+      },
+      {
+        "request": "We have 80 products to upload to the catalogue.",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you add a blog section to the site?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "out_of_scope",
+          "unclear"
+        ],
+        "correct": true
+      },
+      {
+        "request": "Can you finish the whole project in 6 weeks?",
+        "verdict": "out_of_scope",
+        "accepted": [
+          "unclear",
+          "out_of_scope"
+        ],
+        "correct": true
+      }
+    ]
+  }
+}

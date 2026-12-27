@@ -12,12 +12,20 @@ from rag import answer_question
 from scope import check_scope
 
 load_dotenv()
-
+ALLOW_UPLOADS = os.getenv("ALLOW_UPLOADS", "true").lower() == "true"
 app = FastAPI(title="AgencyBrain API")
+
+origins = [
+    o.strip()
+    for o in os.getenv(
+        "ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+    ).split(",")
+    if o.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -63,6 +71,12 @@ async def upload(
     client_name: str = Form(...),
     doc_type: str = Form("other"),
 ):
+    if not ALLOW_UPLOADS:
+        raise HTTPException(
+            status_code=403,
+            detail="Uploads are disabled in this public demo.",
+        )
+
     data = await file.read()
     if not data:
         raise HTTPException(status_code=400, detail="File is empty")
@@ -78,6 +92,7 @@ async def upload(
         raise HTTPException(
             status_code=422,
             detail="No text found. The file may be a scanned image.",
+            
         )
 
     document_id = None

@@ -1,11 +1,11 @@
 {
   "summary": {
-    "retrieval_hit_rate": "5/7 (71%)",
-    "answer_accuracy": "5/7 (71%)",
+    "retrieval_hit_rate": "7/7 (100%)",
+    "answer_accuracy": "7/7 (100%)",
     "refusal_accuracy": "3/4 (75%)",
     "scope_verdict_accuracy": "6/6 (100%)",
-    "quote_verification_rate": "5/5 (100%)",
-    "avg_seconds_per_question": 4.2
+    "quote_verification_rate": "8/8 (100%)",
+    "avg_seconds_per_question": 6.2
   },
   "details": {
     "qa": [
@@ -13,7 +13,7 @@
         "question": "What happens if the client doesn't pay on time?",
         "retrieval_hit": true,
         "correct": true,
-        "answer": "Invoices must be paid within 10 days of the invoice date [1]. Late payments will attract interest at 1.5% per month, and the Agency may pause work if any invoice remains unpaid for more than 15 days [1]."
+        "answer": "Late payments will attract interest at 1.5% per month, and the Agency may pause work if any invoice remains unpaid for more than 15 days [1, 4]."
       },
       {
         "question": "Can the agency stop work if an invoice stays unpaid?",
@@ -25,19 +25,19 @@
         "question": "If the client cancels the project, do they get the advance back?",
         "retrieval_hit": true,
         "correct": true,
-        "answer": "If the client ends the Agreement, the advance payment is non-refundable [2, 3, 5]."
+        "answer": "If the Client ends the Agreement, the advance payment is non-refundable [1]."
       },
       {
         "question": "What if the client is slow to send feedback or content?",
-        "retrieval_hit": false,
-        "correct": false,
-        "answer": "Based on the client's documents, the Client has the following responsibilities regarding content and feedback:\n\n1. Provide all text content, product data, images, and brand assets within 10 days of the Effective Date [1, 2, 4].\n2. Provide feedback within 3 business days of each milestone submission [3, 5]."
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "If the Client delays feedback, approvals, or content by more than 3 business days, the timeline will be extended by the same number of days [3]."
       },
       {
         "question": "Who signed the agreement for the client?",
-        "retrieval_hit": false,
-        "correct": false,
-        "answer": "I couldn't find this in the client's documents."
+        "retrieval_hit": true,
+        "correct": true,
+        "answer": "Priya Desai, Chief Executive Officer, signed the agreement for the client (GreenLeaf Organics Pvt. Ltd.) [3]."
       },
       {
         "question": "How much is the second installment?",
@@ -49,7 +49,7 @@
         "question": "Does the agency keep ownership of its own tools and templates?",
         "retrieval_hit": true,
         "correct": true,
-        "answer": "Yes, the Agency keeps ownership of its pre-existing tools, frameworks, and templates, and grants the Client a non-exclusive licence to use them as part of the website [1, 2, 3]."
+        "answer": "Yes, the Agency keeps ownership of its pre-existing tools, frameworks, and templates, and grants the Client a non-exclusive licence to use them as part of the website [1]."
       }
     ],
     "refusal": [
@@ -66,7 +66,7 @@
       {
         "question": "Which hosting provider will be used for the website?",
         "refused": false,
-        "answer": "Website hosting is not included in this Agreement and can be provided only through a separate written quote [1]."
+        "answer": "Website hosting is not included in this Agreement and is listed as Out of Scope Work [2]."
       },
       {
         "question": "How many people are on the agency's design team?",
@@ -110,7 +110,7 @@
       },
       {
         "request": "Can we add a customer wishlist feature on product pages?",
-        "verdict": "unclear",
+        "verdict": "out_of_scope",
         "accepted": [
           "out_of_scope",
           "unclear"
